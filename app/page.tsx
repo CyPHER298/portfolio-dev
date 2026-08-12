@@ -1,5 +1,11 @@
-import Image from "next/image";
+"use client"
+
+import Welcome from "./components/Welcome/Welcome";
 
 export default function Home() {
-  return <></>;
+  return <main>
+    <section title="welcome">
+      <Welcome/>
+    </section>
+  </main>;
 }
