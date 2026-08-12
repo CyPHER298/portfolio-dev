@@ -1,7 +1,18 @@
 @import "tailwindcss";
 
 :root {
+<<<<<<< HEAD
 }
 
 body {
+=======
+  --bg-from: #021438;
+  --bg-to: #04131e;
+  --text-white: #f0f0f0;
+  --text-blue: #1150bd;
+}
+
+body {
+  font-family: "Space Grotesk", sans-serif;
+>>>>>>> aacb1bfcc5ce14f8bf45f94dfc604191e2a8f7fe
 }
