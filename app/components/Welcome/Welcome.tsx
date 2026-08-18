@@ -1,47 +1,66 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, stagger, useReducedMotion, Variants } from "motion/react";
 import { BioText } from "./BioText";
 
 export default function Welcome() {
-  const title = "HELLO!";
-  const subtitle = "WELCOME";
+  const reduceMotion = useReducedMotion();
+  const lines = ["HELLO!", "WELCOME"];
+
+  const titleVariants: Variants = {
+    hidden: {},
+    visible: { transition: { delayChildren: stagger(0.3) } },
+  };
+
+  const lineVariants: Variants = {
+    hidden: {},
+    visible: { transition: { delayChildren: stagger(0.035) } },
+  };
+
+  const charVariants: Variants = {
+    hidden: reduceMotion
+      ? { opacity: 0 }
+      : { opacity: 0, y: "120%", rotate: 8 },
+    visible: {
+      opacity: 1,
+      y: "0%",
+      rotate: 0,
+      transition: reduceMotion
+        ? { duration: 0 }
+        : { duration: 0.75, ease: [0.16, 1, 0.3, 1] },
+    },
+  };
+
   return (
-    <section className="bg-(--bg-from) min-h-screen py-4 px-12 flex flex-col gap-4">
-      <h1 className="text-6xl font-bold text-(--text-blue)">
-        {title.split("").map((char, index) => (
+    <section className="my-32 mx-64 flex flex-col gap-4">
+      <motion.h1
+        variants={titleVariants}
+        initial="hidden"
+        animate="visible"
+        aria-label={lines.join(" ")}
+        className="text-6xl font-bold leading-[1.1] text-(--lavender-light-gray)"
+      >
+        {lines.map((line) => (
           <motion.span
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{
-              ease: "easeInOut",
-              delay: index / 10 + 0.1,
-              duration: 0.2,
-            }}
-            key={index}
-            className="inline-block animate-fade-in"
+            key={line}
+            variants={lineVariants}
+            aria-hidden
+            className="block"
           >
-            {char}
+            {line.split("").map((char, index) => (
+              <span
+                key={index}
+                className="inline-block overflow-hidden align-bottom"
+              >
+                <motion.span variants={charVariants} className="inline-block">
+                  {char}
+                </motion.span>
+              </span>
+            ))}
           </motion.span>
         ))}
-        <br />
-        {subtitle.split("").map((char, index) => (
-          <motion.span
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{
-              ease: "easeInOut",
-              delay: index / 10 + 0.6,
-              duration: 0.2,
-            }}
-            key={index}
-            className="inline-block animate-fade-in"
-          >
-            {char}
-          </motion.span>
-        ))}
-      </h1>
-      <BioText/>
+      </motion.h1>
+      <BioText />
       <ul></ul>
     </section>
   );

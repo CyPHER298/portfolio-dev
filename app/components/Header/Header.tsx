@@ -23,7 +23,7 @@ export const Header = () => {
     ? { duration: 0 }
     : { duration: 0.25, ease: [0.76, 0, 0.24, 1] };
   return (
-    <header className="w-full py-4 px-12 flex items-center justify-between backdrop-blur-sm">
+    <header className="w-full py-4 px-12 flex items-center justify-between backdrop-blur-sm absolute top-0">
       <div className="flex gap-2 items-center">
         {/* <ul className="flex gap-1 items-center">
           <li className="w-px h-1 border border-white"></li>
