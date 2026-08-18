@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, Transition, useReducedMotion, Variants } from "motion/react";
+import Image from "next/image";
 import { useState } from "react";
 
 export const Header = () => {
@@ -23,8 +24,9 @@ export const Header = () => {
     ? { duration: 0 }
     : { duration: 0.25, ease: [0.76, 0, 0.24, 1] };
   return (
-    <header className="w-full py-4 px-12 flex items-center justify-between backdrop-blur-sm absolute top-0">
+    <header className="w-full py-4 px-12 flex items-center bg-(--olive-green)/20 justify-between backdrop-blur-sm absolute top-0 border-b border-(--olive-green)">
       <div className="flex gap-2 items-center">
+        <Image alt="Logo Porftolio" src={"/logo.svg"} width={50} height={50} className="rounded-lg"/>
         {/* <ul className="flex gap-1 items-center">
           <li className="w-px h-1 border border-white"></li>
           <li className="w-px h-2 border border-white"></li>

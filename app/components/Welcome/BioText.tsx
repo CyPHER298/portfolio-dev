@@ -30,7 +30,7 @@ export const BioText = () => {
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="text-lg text-(--lavender-light-gray) w-1/2 flex flex-wrap gap-x-1.5"
+        className="text-xl font-semibold text-(--lavender-light-gray) w-1/2 flex flex-wrap gap-x-1"
       >
         {words.map((word, index) => (
           <motion.span
