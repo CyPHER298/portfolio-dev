@@ -2,11 +2,12 @@
 
 :root {
   --bg-from: #021438;
-  --bg-to: #04131e;
+  --bg-to: #082335;
   --text-white: #f0f0f0;
   --text-blue: #1150bd;
 }
 
 body {
   font-family: "Space Grotesk", sans-serif;
+  background: var(--bg-from);
 }

@@ -1,9 +1,11 @@
 import { Header } from "./components/Header/Header";
+import Welcome from "./components/Welcome/Welcome";
 
 export default function Home() {
   return (
-    <main className="bg-linear-to-b from-(--bg-from) to-(--bg-to) min-h-screen">
+    <main className="bg-(--bg-from) min-h-screen">
       <Header />
+      <Welcome />
     </main>
   );
 }
