@@ -10,4 +10,5 @@
 
 body {
   font-family: "Space Grotesk", sans-serif;
+  background: var(--bg-from);
 }

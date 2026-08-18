@@ -3,11 +3,9 @@ import Welcome from "./components/Welcome/Welcome";
 
 export default function Home() {
   return (
-    <main>
+    <main className="bg-(--bg-from) min-h-screen">
       <Header />
-      <section title="welcome">
-        <Welcome />
-      </section>
+      <Welcome />
     </main>
   );
 }
