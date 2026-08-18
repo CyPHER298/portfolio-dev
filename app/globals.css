@@ -8,7 +8,73 @@
   --lavender-light-gray: #dbd2e0;
 }
 
-body {
-  font-family: "Space Grotesk", sans-serif;
-  background: var(--bg-from);
+@property --gx {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 25%;
 }
+@property --gy {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 15%;
+}
+/* tamanho — a "forma" */
+@property --gw {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 70%;
+}
+@property --gh {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 55%;
+}
+/* cor */
+@property --gc {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #273b09;
+}
+
+body {
+  background-color: var(--dark-green);
+  background-image: radial-gradient(
+    ellipse var(--gw) var(--gh) at var(--gx) var(--gy) in oklab,
+    var(--gc) 0%,
+    var(--dark-green) 100%
+  );
+  animation:
+    drift-x 19s ease-in-out infinite alternate,
+    drift-y 23s ease-in-out infinite alternate,
+    morph-w 13s ease-in-out infinite alternate,
+    morph-h 17s ease-in-out infinite alternate,
+    shift-c 29s ease-in-out infinite alternate;
+}
+
+@keyframes drift-x {
+  to {
+    --gx: 75%;
+  }
+}
+@keyframes drift-y {
+  to {
+    --gy: 65%;
+  }
+}
+@keyframes morph-w {
+  to {
+    --gw: 110%;
+  }
+}
+@keyframes morph-h {
+  to {
+    --gh: 90%;
+  }
+}
+@keyframes shift-c {
+  to {
+    --gc: var(--olive-green);
+  }
+}
+
+
